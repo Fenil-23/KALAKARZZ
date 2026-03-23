@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalakarzz Digital — Creative Marketing Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FAFAF7;
+  --white: #FFFFFF;
+  --ink: #0E0E0C;
+  --ink-light: #3A3A36;
+  --muted: #8A8A80;
+  --border: #E8E8E0;
+  --accent: #C8973A;
+  --accent-light: #F5EDD8;
+  --accent2: #2B4D3F;
+  --surface: #F2F2EC;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s;
+}
+.cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1px solid rgba(200,151,58,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: left 0.12s ease, top 0.12s ease, width 0.3s, height 0.3s;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 5rem;
+  background: rgba(250,250,247,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0.6rem;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 38px; height: 38px;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.logo-mark::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 4px; background: var(--accent);
+}
+.logo-mark span {
+  color: #fff; font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 1.1rem; letter-spacing: -0.02em;
+  line-height: 1;
+}
+.logo-text {
+  display: flex; flex-direction: column; gap: 0;
+}
+.logo-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 1.15rem; letter-spacing: 0.04em;
+  color: var(--ink); line-height: 1;
+}
+.logo-sub {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; line-height: 1.4;
+}
+
+/* Replace logo placeholder with real image */
+.logo-img { height: 38px; width: auto; display: none; }
+.logo-img.loaded { display: block; }
+.logo-img.loaded + .logo-mark { display: none; }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-light); text-decoration: none; font-weight: 400;
+  position: relative; transition: color 0.2s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--accent);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--ink); color: var(--white) !important;
+  padding: 0.55rem 1.4rem; font-size: 0.78rem !important;
+  letter-spacing: 0.1em !important; transition: background 0.2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 4rem 6rem 5rem;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards;
+}
+.eyebrow-line { width: 28px; height: 1px; background: var(--accent); }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 300; line-height: 1.08;
+  letter-spacing: -0.02em; color: var(--ink);
+  opacity: 0; animation: fadeUp 0.9s 0.3s ease forwards;
+}
+.hero-title em {
+  font-style: italic; color: var(--accent);
+}
+.hero-title strong { font-weight: 600; }
+.hero-desc {
+  margin-top: 2rem; max-width: 420px;
+  font-size: 1rem; line-height: 1.8; color: var(--muted);
+  font-weight: 300;
+  opacity: 0; animation: fadeUp 0.9s 0.45s ease forwards;
+}
+.hero-actions {
+  display: flex; gap: 1.2rem; margin-top: 3rem; align-items: center;
+  opacity: 0; animation: fadeUp 0.9s 0.6s ease forwards;
+}
+.btn-primary {
+  background: var(--ink); color: var(--white);
+  padding: 1rem 2.4rem; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; cursor: none;
+  transition: background 0.25s, transform 0.2s;
+  border: none; font-family: 'Outfit', sans-serif;
+}
+.btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+.btn-ghost {
+  color: var(--ink-light); font-size: 0.82rem; font-weight: 400;
+  letter-spacing: 0.06em; text-decoration: none; cursor: none;
+  display: flex; align-items: center; gap: 0.5rem;
+  border-bottom: 1px solid var(--border); padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: var(--surface);
+}
+.hero-visual {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-geo {
+  position: relative; width: 360px; height: 360px;
+}
+.geo-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.geo-ring:nth-child(1) { inset: 0; animation: spin 20s linear infinite; }
+.geo-ring:nth-child(2) { inset: 15%; animation: spin 14s linear infinite reverse; }
+.geo-ring:nth-child(3) { inset: 30%; animation: spin 10s linear infinite; }
+.geo-center {
+  position: absolute; inset: 38%;
+  background: var(--ink); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.geo-center-inner {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; color: var(--white); font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.geo-dot {
+  position: absolute; width: 8px; height: 8px;
+  background: var(--accent); border-radius: 50%;
+}
+.geo-dot:nth-child(4) { top: 0; left: 50%; transform: translateX(-50%); }
+.geo-dot:nth-child(5) { bottom: 0; left: 50%; transform: translateX(-50%); }
+.geo-dot:nth-child(6) { left: 0; top: 50%; transform: translateY(-50%); }
+.geo-dot:nth-child(7) { right: 0; top: 50%; transform: translateY(-50%); }
+
+.hero-stats {
+  position: absolute; bottom: 3rem; left: 3rem; right: 3rem;
+  display: flex; gap: 0;
+  border: 1px solid var(--border); background: var(--white);
+}
+.hero-stat {
+  flex: 1; padding: 1.4rem 1.5rem;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600; color: var(--ink);
+  letter-spacing: -0.03em; line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-top: 0.3rem;
+}
+.hero-tag-badge {
+  position: absolute; top: 3rem; right: 3rem;
+  background: var(--accent); color: var(--white);
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.4rem 0.9rem; font-weight: 500;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  overflow: hidden; border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--ink); padding: 0;
+}
+.marquee-track {
+  display: flex; white-space: nowrap;
+  animation: marquee 22s linear infinite;
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 1.2rem;
+  padding: 1rem 2rem; font-size: 0.72rem; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); flex-shrink: 0;
+}
+.marquee-star { color: var(--accent); font-size: 0.9rem; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTIONS ── */
+section { padding: 7rem 5rem; }
+.section-label {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; margin-bottom: 1.2rem;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300; line-height: 1.1; letter-spacing: -0.02em;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ── SERVICES ── */
+.services-bg { background: var(--white); }
+.services-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end; margin-bottom: 5rem;
+}
+.services-header p {
+  font-size: 1rem; line-height: 1.8; color: var(--muted); padding-top: 1rem;
+}
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+.service-card {
+  background: var(--white); padding: 3rem 2.5rem;
+  position: relative; overflow: hidden; cursor: none;
+  transition: background 0.3s;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover { background: var(--accent-light); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 48px; height: 48px; margin-bottom: 2rem;
+  position: relative;
+}
+.service-icon svg { width: 100%; height: 100%; }
+.service-num {
+  position: absolute; top: 2.5rem; right: 2.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 300; color: var(--border);
+  line-height: 1; letter-spacing: -0.04em;
+  transition: color 0.3s;
+}
+.service-card:hover .service-num { color: rgba(200,151,58,0.2); }
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;
+  letter-spacing: -0.01em; line-height: 1.2;
+}
+.service-desc { font-size: 0.9rem; line-height: 1.75; color: var(--muted); }
+.service-features { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.service-feature {
+  font-size: 0.78rem; color: var(--ink-light); letter-spacing: 0.02em;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.service-feature::before { content: '—'; color: var(--accent); font-size: 0.7rem; }
+
+/* ── WHY US ── */
+.whyus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.whyus-visual {
+  position: relative;
+}
+.whyus-card {
+  background: var(--white); border: 1px solid var(--border);
+  padding: 3rem; position: relative;
+}
+.whyus-card-accent {
+  position: absolute; top: -1px; left: 3rem; width: 60px; height: 3px;
+  background: var(--accent);
+}
+.whyus-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 300; line-height: 1.3;
+  margin-bottom: 1.5rem; letter-spacing: -0.01em;
+}
+.whyus-tagline em { font-style: italic; color: var(--accent); }
+.whyus-card p { font-size: 0.9rem; line-height: 1.8; color: var(--muted); }
+.whyus-badge {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  width: 90px; height: 90px; background: var(--accent);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; text-align: center;
+}
+.whyus-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; color: var(--white); font-weight: 600; line-height: 1;
+}
+.whyus-badge-text { font-size: 0.55rem; color: rgba(255,255,255,0.8); letter-spacing: 0.08em; text-transform: uppercase; }
+.whyus-floating {
+  position: absolute; bottom: -3rem; left: -2rem;
+  background: var(--ink); color: var(--white);
+  padding: 1.2rem 1.5rem; min-width: 180px;
+}
+.whyus-floating-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.3rem; }
+.whyus-floating-val { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--accent); line-height: 1; }
+
+.reasons { display: flex; flex-direction: column; gap: 0; }
+.reason-item {
+  padding: 1.8rem 0; border-bottom: 1px solid var(--border);
+  display: flex; gap: 1.5rem; align-items: flex-start;
+  transition: padding-left 0.3s;
+  cursor: none;
+}
+.reason-item:first-child { border-top: 1px solid var(--border); }
+.reason-item:hover { padding-left: 0.5rem; }
+.reason-icon {
+  width: 36px; height: 36px; background: var(--accent-light);
+  border: 1px solid rgba(200,151,58,0.3);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--accent); font-size: 0.9rem;
+}
+.reason-body h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 600; margin-bottom: 0.3rem;
+}
+.reason-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+/* ── PROCESS ── */
+.process-bg { background: var(--ink); color: var(--white); }
+.process-bg .section-label { color: var(--accent); }
+.process-bg .section-label::before { background: var(--accent); }
+.process-bg .section-title { color: var(--white); }
+.process-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 4rem; border: 1px solid rgba(255,255,255,0.08);
+}
+.process-step {
+  padding: 3rem 2.5rem; border-right: 1px solid rgba(255,255,255,0.08);
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.process-step:last-child { border-right: none; }
+.process-step:hover { background: rgba(255,255,255,0.04); }
+.process-step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; font-weight: 300; color: rgba(255,255,255,0.06);
+  line-height: 1; letter-spacing: -0.04em;
+  position: absolute; top: 1rem; right: 1rem;
+}
+.process-step-icon {
+  width: 40px; height: 40px; border: 1px solid rgba(200,151,58,0.4);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.8rem; color: var(--accent);
+}
+.process-step h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: var(--white);
+  margin-bottom: 0.8rem;
+}
+.process-step p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+.process-connector {
+  position: absolute; top: 50%; right: -1px;
+  width: 20px; height: 1px; background: var(--accent);
+}
+
+/* ── PORTFOLIO ── */
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 4rem;
+}
+.portfolio-card {
+  position: relative; overflow: hidden; cursor: none;
+  aspect-ratio: 4/3; background: var(--surface);
+  border: 1px solid var(--border);
+}
+.portfolio-card-inner {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(14,14,12,0.7) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.portfolio-card:hover .portfolio-card-inner { opacity: 1; }
+.portfolio-card-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.5s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.portfolio-card:hover .portfolio-card-bg { transform: scale(1.05); }
+.portfolio-cat {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.4rem; position: relative; z-index: 1;
+}
+.portfolio-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: var(--white);
+  position: relative; z-index: 1;
+}
+.portfolio-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; color: var(--border); font-weight: 300;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-bg { background: var(--white); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+.testimonial-card {
+  padding: 2.5rem; border: 1px solid var(--border);
+  position: relative; transition: border-color 0.3s, transform 0.3s;
+  cursor: none;
+}
+.testimonial-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.testimonial-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; color: var(--accent); line-height: 0.8;
+  margin-bottom: 1.2rem;
+}
+.testimonial-text {
+  font-size: 0.92rem; line-height: 1.8; color: var(--ink-light);
+  font-style: italic; margin-bottom: 1.8rem;
+  font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.05rem;
+}
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.author-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  font-size: 1rem; color: var(--accent);
+}
+.author-name { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+.author-role { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em; }
+.stars { color: var(--accent); font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+
+/* ── CONTACT ── */
+.contact-bg { background: var(--surface); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.contact-info { padding-top: 1rem; }
+.contact-info p { font-size: 1rem; line-height: 1.8; color: var(--muted); margin: 1.5rem 0 2.5rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+}
+.contact-icon {
+  width: 36px; height: 36px; background: var(--white);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--accent);
+}
+.contact-item-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.contact-item-val { font-size: 0.9rem; color: var(--ink); margin-top: 0.1rem; }
+
+.contact-form-wrap {
+  background: var(--white); padding: 3rem;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.contact-form-wrap::before {
+  content: ''; position: absolute; top: 0; left: 3rem;
+  width: 60px; height: 3px; background: var(--accent);
+}
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 600; margin-bottom: 2rem;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+  display: block; font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; background: var(--bg); border: 1px solid var(--border);
+  color: var(--ink); padding: 0.85rem 1rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.9rem;
+  outline: none; transition: border-color 0.2s; resize: none;
+  appearance: none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); font-size: 0.85rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.submit-btn {
+  width: 100%; background: var(--ink); color: var(--white);
+  padding: 1.1rem; font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  border: none; cursor: none; margin-top: 0.5rem;
+  transition: background 0.25s;
+}
+.submit-btn:hover { background: var(--accent); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: var(--white);
+  padding: 5rem 5rem 2rem;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem; padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand-desc {
+  font-size: 0.9rem; color: rgba(255,255,255,0.45);
+  line-height: 1.8; margin-top: 1.2rem; max-width: 260px;
+}
+.footer-logo-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 1.2rem; letter-spacing: 0.04em; color: var(--white);
+}
+.footer-logo-sub { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.footer-col h5 {
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35); margin-bottom: 1.5rem; font-weight: 400;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.footer-col ul li a {
+  font-size: 0.88rem; color: rgba(255,255,255,0.55); text-decoration: none;
+  transition: color 0.2s; letter-spacing: 0.02em;
+}
+.footer-col ul li a:hover { color: var(--accent); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 2rem;
+}
+.footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+.social-links { display: flex; gap: 0.8rem; }
+.social-link {
+  width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.4); text-decoration: none; cursor: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 1.2rem 2.5rem; }
+  section { padding: 5rem 2.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 400px; }
+  .hero-left { padding: 7rem 2.5rem 3rem; }
+  .services-header { grid-template-columns: 1fr; gap: 1rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .whyus-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <!-- Swap src below with your real logo path when ready -->
+    <!-- <img src="your-logo.png" class="logo-img" alt="Kalakarzz Digital"> -->
+    <div class="logo-mark"><span>K</span></div>
+    <div class="logo-text">
+      <div class="logo-name">Kalakarzz</div>
+      <div class="logo-sub">Digital</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="eyebrow-line"></span> Creative Digital Agency</div>
+    <h1 class="hero-title">
+      Where <em>Art</em><br>Meets <strong>Digital</strong><br>Strategy
+    </h1>
+    <p class="hero-desc">
+      Kalakarzz Digital crafts compelling brand stories, stunning visuals, 
+      and marketing strategies that connect with your audience and drive real growth.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a Project</a>
+      <a href="#work" class="btn-ghost">View Our Work →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-geo">
+        <div class="geo-ring"></div>
+        <div class="geo-ring"></div>
+        <div class="geo-ring"></div>
+        <div class="geo-center"><div class="geo-center-inner">K</div></div>
+        <div class="geo-dot"></div>
+        <div class="geo-dot"></div>
+        <div class="geo-dot"></div>
+        <div class="geo-dot"></div>
+      </div>
+    </div>
+    <div class="hero-tag-badge">Est. 2022</div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="50">0</div>
+        <div class="hero-stat-label">Clients</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="120">0</div>
+        <div class="hero-stat-label">Projects</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="98">0</div>
+        <div class="hero-stat-label">% Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-star">✦</span> Social Media Marketing</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Brand Strategy</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Web Design & Development</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Content Creation</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Visual Identity</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Digital Campaigns</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Photography & Videography</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Copywriting</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Social Media Marketing</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Brand Strategy</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Web Design & Development</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Content Creation</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Visual Identity</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Digital Campaigns</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Photography & Videography</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span> Copywriting</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services-bg">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Services Built<br>to <em>Grow</em> Brands</h2>
+    </div>
+    <p>We combine creative thinking with data-driven strategies to deliver results that matter. Every service we offer is crafted with intention and executed with precision.</p>
+  </div>
+  <div class="services-grid reveal">
+
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" color="#C8973A">
+          <circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="20"/>
+          <line x1="4" y1="24" x2="44" y2="24"/><line x1="24" y1="4" x2="24" y2="44"/>
+        </svg>
+      </div>
+      <h3 class="service-title">Social Media Marketing</h3>
+      <p class="service-desc">Strategic social presence that builds community, drives engagement, and converts followers into loyal customers.</p>
+      <div class="service-features">
+        <div class="service-feature">Content Strategy & Planning</div>
+        <div class="service-feature">Instagram, Facebook & LinkedIn</div>
+        <div class="service-feature">Paid Ads & Campaigns</div>
+        <div class="service-feature">Analytics & Reporting</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" color="#C8973A">
+          <rect x="4" y="8" width="40" height="28" rx="2"/>
+          <line x1="16" y1="40" x2="32" y2="40"/>
+          <line x1="24" y1="36" x2="24" y2="40"/>
+          <polyline points="12,28 20,18 26,24 34,14 40,20"/>
+        </svg>
+      </div>
+      <h3 class="service-title">Website Design & Development</h3>
+      <p class="service-desc">Beautiful, fast, and conversion-optimized websites that represent your brand with confidence and clarity.</p>
+      <div class="service-features">
+        <div class="service-feature">UI/UX Design</div>
+        <div class="service-feature">Custom Web Development</div>
+        <div class="service-feature">E-Commerce Solutions</div>
+        <div class="service-feature">Performance Optimization</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" color="#C8973A">
+          <path d="M8 12 L24 4 L40 12 L40 36 L24 44 L8 36 Z"/>
+          <circle cx="24" cy="24" r="6"/>
+          <line x1="24" y1="4" x2="24" y2="18"/>
+          <line x1="24" y1="30" x2="24" y2="44"/>
+        </svg>
+      </div>
+      <h3 class="service-title">Content Creation & Branding</h3>
+      <p class="service-desc">Compelling visual and written content that tells your brand story and resonates deeply with your audience.</p>
+      <div class="service-features">
+        <div class="service-feature">Logo & Brand Identity</div>
+        <div class="service-feature">Graphic Design & Creatives</div>
+        <div class="service-feature">Copywriting & Blogging</div>
+        <div class="service-feature">Reels & Video Editing</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about">
+  <div class="whyus-grid">
+    <div class="whyus-visual reveal">
+      <div class="whyus-card">
+        <div class="whyus-card-accent"></div>
+        <div class="whyus-tagline">We don't just market — we <em>tell stories</em> that people remember.</div>
+        <p>Kalakarzz Digital was built on a simple belief: great creative work, backed by smart strategy, creates brands that stand the test of time. We're a team of designers, strategists, and storytellers passionate about your growth.</p>
+        <div class="whyus-badge">
+          <div class="whyus-badge-num">3+</div>
+          <div class="whyus-badge-text">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="whyus-floating">
+        <div class="whyus-floating-label">Projects Delivered</div>
+        <div class="whyus-floating-val">120+</div>
+      </div>
+    </div>
+    <div class="reveal" style="padding-top: 1rem;">
+      <div class="section-label">Why Kalakarzz</div>
+      <h2 class="section-title" style="margin-bottom:2.5rem">The <em>Difference</em><br>You'll Feel</h2>
+      <div class="reasons">
+        <div class="reason-item">
+          <div class="reason-icon">✦</div>
+          <div class="reason-body">
+            <h4>Creative-First Approach</h4>
+            <p>Every strategy begins with a creative vision. We believe the best marketing is the kind that doesn't feel like marketing.</p>
+          </div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">◈</div>
+          <div class="reason-body">
+            <h4>Data-Driven Results</h4>
+            <p>We track, measure, and optimize everything — so your investment always moves the needle in the right direction.</p>
+          </div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">◇</div>
+          <div class="reason-body">
+            <h4>End-to-End Partnership</h4>
+            <p>From strategy to execution, we're with you at every step. Think of us as your in-house creative team.</p>
+          </div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">○</div>
+          <div class="reason-body">
+            <h4>Fast Turnaround</h4>
+            <p>We respect your time. Our agile workflow means you get quality work delivered on time, every time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg">
+  <div class="reveal">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">Our Simple <em>4-Step</em> Process</h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="process-step-num">01</div>
+      <div class="process-step-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>
+      </div>
+      <h4>Discovery</h4>
+      <p>We listen, research, and understand your brand, goals, and audience inside out.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">02</div>
+      <div class="process-step-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="14" height="14" rx="1"/><line x1="6" y1="9" x2="12" y2="9"/><line x1="9" y1="6" x2="9" y2="12"/></svg>
+      </div>
+      <h4>Strategy</h4>
+      <p>We craft a tailored roadmap that aligns creative ideas with measurable business objectives.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">03</div>
+      <div class="process-step-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 15L8 8l4 4 3-6"/></svg>
+      </div>
+      <h4>Execution</h4>
+      <p>Our creative team brings the strategy to life with precision, quality, and flair.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">04</div>
+      <div class="process-step-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="4,10 8,14 14,6"/></svg>
+      </div>
+      <h4>Growth</h4>
+      <p>We analyze results, optimize continuously, and scale what works for sustainable growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="work">
+  <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;">
+    <div>
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Work We're<br><em>Proud</em> Of</h2>
+    </div>
+    <a href="#contact" class="btn-ghost" style="margin-bottom:0.5rem">See All Projects →</a>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"><div class="portfolio-placeholder" style="background:linear-gradient(135deg,#F5EDD8,#E8D5A3)">✦</div></div>
+      <div class="portfolio-card-inner">
+        <div class="portfolio-cat">Brand Identity</div>
+        <div class="portfolio-title">Luxury Jewellery Brand Rebrand</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"><div class="portfolio-placeholder" style="background:linear-gradient(135deg,#D8E8E0,#A3C8B8)">◈</div></div>
+      <div class="portfolio-card-inner">
+        <div class="portfolio-cat">Social Media</div>
+        <div class="portfolio-title">Restaurant Chain — 10K Followers in 60 Days</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"><div class="portfolio-placeholder" style="background:linear-gradient(135deg,#E8D8E8,#C8A3C8)">◇</div></div>
+      <div class="portfolio-card-inner">
+        <div class="portfolio-cat">Web Design</div>
+        <div class="portfolio-title">E-Commerce Fashion Store</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"><div class="portfolio-placeholder" style="background:linear-gradient(135deg,#D8E0E8,#A3B8C8)">○</div></div>
+      <div class="portfolio-card-inner">
+        <div class="portfolio-cat">Content Creation</div>
+        <div class="portfolio-title">Real Estate Developer — Content Strategy</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"><div class="portfolio-placeholder" style="background:linear-gradient(135deg,#E8E8D8,#C8C8A3)">⬡</div></div>
+      <div class="portfolio-card-inner">
+        <div class="portfolio-cat">Digital Campaign</div>
+        <div class="portfolio-title">Festival Launch — 2M Impressions</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"><div class="portfolio-placeholder" style="background:linear-gradient(135deg,#E8D8D8,#C8A3A3)">✧</div></div>
+      <div class="portfolio-card-inner">
+        <div class="portfolio-cat">Branding</div>
+        <div class="portfolio-title">Healthcare Startup Brand Identity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="reveal" style="text-align:center;max-width:500px;margin:0 auto 4rem;">
+    <div class="section-label" style="justify-content:center;">Client Stories</div>
+    <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-text">Kalakarzz transformed our brand completely. Our social media engagement went up by 300% in just 3 months. The team is creative, responsive, and truly passionate.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div><div class="author-name">Riya Shah</div><div class="author-role">Founder, Bloom Boutique</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-text">Our new website is stunning. The team at Kalakarzz understood our vision immediately and delivered something beyond our expectations — on time and within budget.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div><div class="author-name">Arjun Mehta</div><div class="author-role">CEO, PropTech Ventures</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-text">The content they create is consistently on-brand, creative, and engaging. Working with Kalakarzz feels like having an entire creative department at your fingertips.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div><div class="author-name">Priya Desai</div><div class="author-role">Marketing Head, FoodieBox</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Let's Connect</div>
+      <h2 class="section-title">Ready to Grow<br><em>Your Brand?</em></h2>
+      <p>Tell us about your project and let's create something extraordinary together. We'd love to hear from you.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 3.5L8 9L15 3.5M1 3H15V13H1V3Z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">hello@kalakarzz.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M13.5 10.5l-3-1.5-1.5 1.5C7.5 10 6 8.5 5.5 7L7 5.5 5.5 2.5 3 3C3 9.5 6.5 13 13 13l.5-2.5z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 1C5.24 1 3 3.24 3 6C3 9.75 8 15 8 15C8 15 13 9.75 13 6C13 3.24 10.76 1 8 1ZM8 7.5C7.17 7.5 6.5 6.83 6.5 6C6.5 5.17 7.17 4.5 8 4.5C8.83 4.5 9.5 5.17 9.5 6C9.5 6.83 8.83 7.5 8 7.5Z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">Ahmedabad, Gujarat, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="3"/><circle cx="11.5" cy="4.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Instagram</div>
+            <div class="contact-item-val">@kalakarzz.digital</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" placeholder="+91 00000 00000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service Interested In</label>
+        <select>
+          <option value="" disabled selected>Select a service</option>
+          <option>Social Media Marketing</option>
+          <option>Website Design & Development</option>
+          <option>Content Creation & Branding</option>
+          <option>Complete Digital Package</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Project</label>
+        <textarea rows="4" placeholder="Brief description of your goals and requirements..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Thank you! We will get back to you within 24 hours. 🙏')">
+        Send Enquiry
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-name">Kalakarzz</div>
+      <div class="footer-logo-sub">Digital</div>
+      <p class="footer-brand-desc">Where artistry meets digital strategy. We craft brands that inspire, connect, and grow.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Social Media Marketing</a></li>
+        <li><a href="#">Website Development</a></li>
+        <li><a href="#">Content Creation</a></li>
+        <li><a href="#">Brand Identity</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Work</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">hello@kalakarzz.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Kalakarzz Digital. All rights reserved.</div>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Instagram">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="3"/><circle cx="11.5" cy="4.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" class="social-link" title="LinkedIn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+      </a>
+      <a href="#" class="social-link" title="Facebook">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    ring.style.left = mx + 'px';
+    ring.style.top = my + 'px';
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Counter animation
+        entry.target.querySelectorAll('[data-count]').forEach(el => {
+          const target = +el.dataset.count;
+          let cur = 0; const step = target / 50;
+          const suffix = el.closest('.hero-stat-label')?.textContent.includes('%') ? '%' : '+';
+          const t = setInterval(() => {
+            cur = Math.min(cur + step, target);
+            el.textContent = Math.round(cur) + (target >= 50 ? '+' : '%');
+            if (cur >= target) clearInterval(t);
+          }, 30);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animate hero counters on load
+  setTimeout(() => {
+    document.querySelectorAll('.hero-stat-num[data-count]').forEach(el => {
+      const target = +el.dataset.count;
+      let cur = 0; const step = target / 50;
+      const t = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.round(cur) + '+';
+        if (cur >= target) { el.textContent = target + '+'; clearInterval(t); }
+      }, 30);
+    });
+    // fix the % one
+    const pct = document.querySelector('[data-count="98"]');
+    if (pct) { let c = 0; const t = setInterval(() => { c = Math.min(c+2,98); pct.textContent = c+'%'; if(c>=98) clearInterval(t); },25); }
+  }, 600);
+
+  // Smooth nav shrink
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.padding = '0.9rem 5rem';
+    } else {
+      nav.style.padding = '1.4rem 5rem';
+    }
+  });
+</script>
+</body>
+</html>
